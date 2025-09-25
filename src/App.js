@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { Toaster } from 'react-hot-toast';
+import { SkincareChat } from './SkincareChat';
+import { generateSessionId } from './utils/helpers';
 
-function App() {
+const App = () => {
+  const [sessionId] = useState(() => generateSessionId());
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-rose-50">
+      <div className="container mx-auto px-4 py-8">
+        <SkincareChat sessionId={sessionId} />
+      </div>
+      <Toaster 
+        position="top-right"
+        toastOptions={{
+          duration: 3000,
+          style: {
+            background: '#363636',
+            color: '#fff',
+            borderRadius: '12px'
+          }
+        }}
+      />
     </div>
   );
-}
+};
 
 export default App;
+
