@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Send, Bot, User, Sparkles, Settings, Star, CheckCircle2, AlertCircle, Clock, Zap, Brain, Target, Shield, Heart } from 'lucide-react';
-import { useChat } from './hooks/useChat';
+import { useChat } from '../hooks/useChat';
 import { MessageBubble } from './MessageBubble';
 import { QuickSuggestions } from './QuickSuggestions';
 import { SettingsPanel } from './SettingsPanel';

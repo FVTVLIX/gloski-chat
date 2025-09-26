@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Toaster } from 'react-hot-toast';
-import { SkincareChat } from './SkincareChat';
+import { SkincareChat } from './components/SkincareChat';
 import { generateSessionId } from './utils/helpers';
 
 const App = () => {
