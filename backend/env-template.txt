@@ -1,0 +1,21 @@
+# Backend Environment Configuration
+# Copy this to .env and update with your values
+
+PORT=3001
+NODE_ENV=development
+
+# OpenAI Configuration
+# Get your API key from: https://platform.openai.com/api-keys
+OPENAI_API_KEY=sk-your-actual-api-key-here
+OPENAI_MODEL=gpt-4
+
+# Set to 'true' to use OpenAI
+USE_OPENAI=true
+
+OPENAI_TEMPERATURE=0.7
+OPENAI_MAX_TOKENS=600
+
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+LOG_LEVEL=info
+

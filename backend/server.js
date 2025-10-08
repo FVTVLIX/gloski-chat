@@ -7,6 +7,26 @@ const morgan = require('morgan');
 const { v4: uuidv4 } = require('uuid');
 require('dotenv').config();
 
+// Initialize OpenAI (only if API key is provided)
+const OpenAI = require('openai');
+let openai = null;
+
+// OpenAI Configuration
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-3.5-turbo';
+const USE_OPENAI = (process.env.USE_OPENAI === 'true' || !!OPENAI_API_KEY) && OPENAI_API_KEY;
+
+// Initialize OpenAI client only if API key is available
+if (USE_OPENAI && OPENAI_API_KEY) {
+  try {
+    openai = new OpenAI({
+      apiKey: OPENAI_API_KEY,
+    });
+  } catch (error) {
+    console.error('⚠️  Failed to initialize OpenAI:', error.message);
+  }
+}
+
 // Initialize Express app
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -296,10 +316,10 @@ const getProductRecommendations = (skinType, concerns, priceRange) => {
   return recommendations;
 };
 
-const generateAIResponse = async (message, context, chatMode) => {
+// Mock response generator (fallback when OpenAI not available)
+const generateMockResponse = async (message, context, chatMode) => {
   const startTime = Date.now();
   
-  // Simulate different response styles based on chatMode
   let response = '';
   let confidence = 0.85;
   let recommendations = [];
@@ -345,8 +365,103 @@ const generateAIResponse = async (message, context, chatMode) => {
     confidence,
     recommendations,
     shouldEscalate,
-    processingTime
+    processingTime,
+    model: 'mock'
   };
+};
+
+// Main AI response generator with OpenAI integration
+const generateAIResponse = async (message, context, chatMode) => {
+  const startTime = Date.now();
+  
+  // If OpenAI is not configured, use mock responses
+  if (!USE_OPENAI || !openai) {
+    console.log('⚠️  Using mock responses (OpenAI not configured)');
+    return generateMockResponse(message, context, chatMode);
+  }
+
+  try {
+    // Get product recommendations based on detected skin type
+    let recommendations = [];
+    const input = message.toLowerCase();
+    
+    if (input.includes('oily') || input.includes('acne')) {
+      recommendations = getProductRecommendations('oily', ['acne'], context.preferredPriceRange);
+    } else if (input.includes('dry') || input.includes('hydration')) {
+      recommendations = getProductRecommendations('dry', ['dryness'], context.preferredPriceRange);
+    } else if (input.includes('sensitive')) {
+      recommendations = getProductRecommendations('sensitive', ['sensitivity'], context.preferredPriceRange);
+    }
+
+    // Build conversation history for context
+    const conversationHistory = conversationStore.get(context.sessionId) || [];
+    const recentHistory = conversationHistory.slice(-6); // Last 3 exchanges
+
+    // Create context-aware system prompt
+    const systemPrompt = `${SKINCARE_SPECIALIST_PROMPT}
+
+CUSTOMER PROFILE:
+- Skin Type: ${context.skinType || 'Not specified'}
+- Concerns: ${context.concerns?.length > 0 ? context.concerns.join(', ') : 'Not specified'}
+- Experience Level: ${context.experienceLevel || 'beginner'}
+- Budget: ${context.preferredPriceRange || 'Any'}
+
+RESPONSE MODE: ${chatMode}
+- Quick: Brief, actionable advice (2-3 paragraphs)
+- Expert: Balanced detail with scientific backing (4-5 paragraphs)  
+- Detailed: Comprehensive analysis with step-by-step protocols (6+ paragraphs)
+
+${recommendations.length > 0 ? `AVAILABLE PRODUCTS TO RECOMMEND:\n${recommendations.map(p => `- ${p.name} ($${p.price.replace('$', '')}): ${p.description}\n  Key ingredients: ${p.keyIngredients?.join(', ')}`).join('\n')}` : ''}
+
+Format your response with clear sections, emojis, and markdown for better readability. Be warm, professional, and educational.`;
+
+    // Make the API call to OpenAI
+    const completion = await openai.chat.completions.create({
+      model: OPENAI_MODEL,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        ...recentHistory.map(msg => ({
+          role: msg.role === 'user' ? 'user' : 'assistant',
+          content: msg.content
+        })),
+        { role: 'user', content: message }
+      ],
+      temperature: 0.7,
+      max_tokens: chatMode === 'quick' ? 400 : chatMode === 'detailed' ? 1200 : 700,
+      presence_penalty: 0.1,
+      frequency_penalty: 0.1,
+    });
+
+    const response = completion.choices[0].message.content;
+    const processingTime = Date.now() - startTime;
+    const shouldEscalate = checkEscalationTriggers(message, response);
+
+    // Calculate confidence based on finish_reason and response quality
+    let confidence = 0.85;
+    if (completion.choices[0].finish_reason === 'stop') confidence = 0.92;
+    if (response.includes('dermatologist') || shouldEscalate) confidence = 0.75;
+    if (response.length < 100) confidence = 0.70;
+
+    console.log(`✅ OpenAI Response generated in ${processingTime}ms`);
+    console.log(`   Model: ${OPENAI_MODEL}, Tokens: ${completion.usage?.total_tokens || 'N/A'}`);
+
+    return {
+      response,
+      confidence,
+      recommendations,
+      shouldEscalate,
+      processingTime,
+      model: OPENAI_MODEL,
+      tokensUsed: completion.usage?.total_tokens
+    };
+
+  } catch (error) {
+    console.error('❌ OpenAI API Error:', error.message);
+    
+    // Fallback to mock response if OpenAI fails
+    console.log('⚠️  Falling back to mock response');
+    return generateMockResponse(message, context, chatMode);
+  }
 };
 
 // ===== API ROUTES =====
@@ -357,7 +472,10 @@ app.get('/api/health', (req, res) => {
     status: 'healthy', 
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
-    version: '1.0.0'
+    version: '1.0.0',
+    aiMode: USE_OPENAI ? 'openai' : 'mock',
+    aiModel: USE_OPENAI ? OPENAI_MODEL : 'mock',
+    openaiEnabled: USE_OPENAI
   });
 });
 
@@ -406,7 +524,9 @@ app.post('/api/chat', async (req, res) => {
       shouldEscalate: aiResponse.shouldEscalate,
       recommendations: aiResponse.recommendations,
       processingTime: aiResponse.processingTime,
-      sessionId
+      sessionId,
+      aiMode: aiResponse.model || 'mock',
+      tokensUsed: aiResponse.tokensUsed
     });
     
   } catch (error) {
@@ -601,6 +721,10 @@ app.listen(PORT, () => {
   console.log(`🤖 Chat endpoint: http://localhost:${PORT}/api/chat`);
   console.log(`📈 Analytics: http://localhost:${PORT}/api/analytics`);
   console.log(`🌟 Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`🤖 AI Mode: ${USE_OPENAI ? `✅ OpenAI (Model: ${OPENAI_MODEL})` : '⚠️  Mock Responses'}`);
+  if (!USE_OPENAI) {
+    console.log(`💡 To enable OpenAI: Set OPENAI_API_KEY in backend/.env`);
+  }
 });
 
 // Graceful shutdown

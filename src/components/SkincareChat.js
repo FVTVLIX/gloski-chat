@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { Send, Bot, User, Sparkles, Settings, Star, CheckCircle2, AlertCircle, Clock, Zap, Brain, Target, Shield, Heart } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Send, Bot, User, Sparkles, Settings, Star, CheckCircle2, AlertCircle, Clock, Zap, Brain, Target, Shield, Heart, Cpu, Wifi } from 'lucide-react';
 import { useChat } from '../hooks/useChat';
 import { MessageBubble } from './MessageBubble';
 import { QuickSuggestions } from './QuickSuggestions';
 import { SettingsPanel } from './SettingsPanel';
 import { ContextDisplay } from './ContextDisplay';
 import { TypingIndicator } from './TypingIndicator';
+import axios from 'axios';
 
 export const SkincareChat = ({ sessionId }) => {
   const {
@@ -21,6 +22,26 @@ export const SkincareChat = ({ sessionId }) => {
   const [inputValue, setInputValue] = useState('');
   const [showSettings, setShowSettings] = useState(false);
   const [chatMode, setChatMode] = useState('expert');
+  const [aiMode, setAiMode] = useState({ mode: 'loading', model: 'loading' });
+
+  // Fetch AI mode status on mount
+  useEffect(() => {
+    const fetchAIMode = async () => {
+      try {
+        const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+        const response = await axios.get(`${API_URL}/api/health`);
+        setAiMode({
+          mode: response.data.aiMode || 'mock',
+          model: response.data.aiModel || 'mock',
+          enabled: response.data.openaiEnabled
+        });
+      } catch (error) {
+        console.error('Failed to fetch AI mode:', error);
+        setAiMode({ mode: 'mock', model: 'mock', enabled: false });
+      }
+    };
+    fetchAIMode();
+  }, []);
 
   const handleSendMessage = () => {
     if (inputValue.trim() && !isTyping) {
@@ -68,12 +89,30 @@ export const SkincareChat = ({ sessionId }) => {
             </div>
             
             <div className="flex items-center gap-3">
-              <div className="hidden md:flex items-center gap-2 bg-white/20 backdrop-blur rounded-xl px-4 py-2">
+              {/* AI Mode Indicator */}
+              <div className={`hidden md:flex items-center gap-2 backdrop-blur rounded-xl px-4 py-2 border ${
+                aiMode.enabled 
+                  ? 'bg-green-500/20 border-green-300/30' 
+                  : 'bg-yellow-500/20 border-yellow-300/30'
+              }`}>
+                {aiMode.enabled ? (
+                  <Wifi className="h-4 w-4 text-green-200" />
+                ) : (
+                  <Cpu className="h-4 w-4 text-yellow-200" />
+                )}
+                <span className="text-white text-sm font-medium">
+                  {aiMode.enabled ? `🤖 OpenAI (${aiMode.model})` : '💻 Mock Mode'}
+                </span>
+              </div>
+              
+              {/* Chat Mode Indicator */}
+              <div className="hidden lg:flex items-center gap-2 bg-white/20 backdrop-blur rounded-xl px-4 py-2">
                 <Sparkles className="h-4 w-4 text-white" />
                 <span className="text-white text-sm font-medium">
                   {chatMode.charAt(0).toUpperCase() + chatMode.slice(1)} Mode
                 </span>
               </div>
+              
               <button 
                 onClick={() => setShowSettings(!showSettings)}
                 className="bg-white/20 backdrop-blur hover:bg-white/30 rounded-xl p-3 transition-colors border border-white/20"
