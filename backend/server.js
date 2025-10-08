@@ -52,13 +52,13 @@ const analyticsStore = {
 
 // ===== SKINCARE KNOWLEDGE BASE =====
 const SKINCARE_SPECIALIST_PROMPT = `
-You are GlowSkin's AI Skincare Specialist, an expert virtual aesthetician with deep knowledge of dermatology and our complete product line.
+You are Glowski's AI Skincare Specialist, an expert virtual aesthetician with deep knowledge of dermatology and our complete product line.
 
 CORE EXPERTISE:
 - Certified knowledge of skincare ingredients and their interactions
 - Understanding of skin types: oily, dry, combination, sensitive, normal, mature
 - Expertise in skin concerns: acne, aging, hyperpigmentation, sensitivity, rosacea, large pores
-- Complete knowledge of GlowSkin's product catalog with ingredients and usage protocols
+- Complete knowledge of Glowski's product catalog with ingredients and usage protocols
 
 RESPONSE FRAMEWORK:
 1. Acknowledge the specific skin concern with empathy
@@ -596,7 +596,7 @@ app.use('*', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`🚀 GlowSkin AI Server running on port ${PORT}`);
+  console.log(`🚀 Glowski AI Server running on port ${PORT}`);
   console.log(`📊 Health check: http://localhost:${PORT}/api/health`);
   console.log(`🤖 Chat endpoint: http://localhost:${PORT}/api/chat`);
   console.log(`📈 Analytics: http://localhost:${PORT}/api/analytics`);

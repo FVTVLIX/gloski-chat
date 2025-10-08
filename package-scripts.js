@@ -11,7 +11,7 @@ const path = require('path');
 const commands = {
   // Start both frontend and backend
   'dev': () => {
-    console.log('🚀 Starting GlowSkin AI Development Environment...\n');
+    console.log('🚀 Starting Glowski AI Development Environment...\n');
     console.log('📦 Frontend: http://localhost:3000');
     console.log('🔧 Backend: http://localhost:3001\n');
     
@@ -58,7 +58,7 @@ const commands = {
   'help': () => {
     console.log(`
 ╔════════════════════════════════════════════════════════════╗
-║           GlowSkin AI - Development Scripts                ║
+║           Glowski AI - Development Scripts                ║
 ╚════════════════════════════════════════════════════════════╝
 
 Available commands:

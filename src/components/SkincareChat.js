@@ -49,7 +49,7 @@ export const SkincareChat = ({ sessionId }) => {
               </div>
               <div className="text-white">
                 <h1 className="text-2xl font-bold flex items-center gap-2">
-                  GlowSkin AI Specialist
+                  Glowski AI Specialist
                   <div className="flex gap-1">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />

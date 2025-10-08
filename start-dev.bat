@@ -2,7 +2,7 @@
 REM Windows batch script to start both frontend and backend
 
 echo ========================================
-echo   GlowSkin AI - Development Mode
+echo   Glowski AI - Development Mode
 echo ========================================
 echo.
 echo Starting backend server on port 3001...

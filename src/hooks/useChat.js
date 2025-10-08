@@ -28,7 +28,7 @@ export const useChat = (sessionId) => {
           setMessages([{
             id: 1,
             sender: 'bot',
-            text: "✨ Welcome to GlowSkin AI! I'm your personal skincare specialist, powered by advanced AI and years of dermatological expertise. What brings you here today?",
+            text: "✨ Welcome to Glowski AI! I'm your personal skincare specialist, powered by advanced AI and years of dermatological expertise. What brings you here today?",
             timestamp: new Date(),
             confidence: 0.98,
             type: 'welcome'

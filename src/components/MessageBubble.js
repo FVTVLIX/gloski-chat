@@ -72,7 +72,7 @@ export const MessageBubble = ({ message, onFeedback, onProductClick }) => {
   const shareMessage = () => {
     if (navigator.share) {
       navigator.share({
-        title: 'GlowSkin AI Recommendation',
+        title: 'Glowski AI Recommendation',
         text: message.text
       });
     }

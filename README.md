@@ -1,4 +1,4 @@
-# 🌟 GlowSkin AI Chat - Intelligent Skincare Assistant
+# 🌟 Glowski AI Chat - Intelligent Skincare Assistant
 
 An AI-powered skincare consultation chatbot that provides personalized product recommendations and expert skincare advice. Built with React, Node.js, Express, and TailwindCSS.
 
@@ -182,7 +182,7 @@ node package-scripts.js dev
 **Frontend (`.env`):**
 ```env
 REACT_APP_API_URL=http://localhost:3001
-REACT_APP_NAME=GlowSkin AI Chat
+REACT_APP_NAME=Glowski AI Chat
 REACT_APP_VERSION=1.0.0
 ```
 

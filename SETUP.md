@@ -1,6 +1,6 @@
-# GlowSkin AI Chat - Setup Guide
+# Glowski AI Chat - Setup Guide
 
-This document provides detailed instructions for setting up and running the GlowSkin AI Chat application.
+This document provides detailed instructions for setting up and running the Glowski AI Chat application.
 
 ## 📋 Prerequisites
 
@@ -66,7 +66,7 @@ The project comes with pre-configured environment files, but you can customize t
 **Frontend (`.env` in root directory):**
 ```env
 REACT_APP_API_URL=http://localhost:3001
-REACT_APP_NAME=GlowSkin AI Chat
+REACT_APP_NAME=Glowski AI Chat
 REACT_APP_VERSION=1.0.0
 ```
 
@@ -158,7 +158,7 @@ Once both servers are running:
 ## 🧪 Testing the Application
 
 1. Open your browser to `http://localhost:3000`
-2. You should see the GlowSkin AI Chat interface
+2. You should see the Glowski AI Chat interface
 3. Try asking questions like:
    - "I have oily skin and acne, what should I use?"
    - "Can I use retinol with vitamin C?"
