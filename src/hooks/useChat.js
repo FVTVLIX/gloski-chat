@@ -22,7 +22,7 @@ export const useChat = (sessionId) => {
         const history = await chatAPI.getConversationHistory(sessionId);
         if (history.messages && history.messages.length > 0) {
           setMessages(history.messages);
-          setCustomerContext(history.context || customerContext);
+          setCustomerContext(prev => history.context || prev);
         } else {
           // Add welcome message
           setMessages([{
@@ -60,7 +60,7 @@ export const useChat = (sessionId) => {
 
     try {
       const response = await chatAPI.sendMessage(messageText, sessionId, customerContext, chatMode);
-      
+
       const botMessage = {
         id: Date.now() + 1,
         sender: 'bot',
@@ -72,7 +72,7 @@ export const useChat = (sessionId) => {
       };
 
       setMessages(prev => [...prev, botMessage]);
-      
+
       if (response.context) {
         setCustomerContext(response.context);
       }
@@ -87,7 +87,7 @@ export const useChat = (sessionId) => {
     } catch (error) {
       console.error('Failed to send message:', error);
       setIsConnected(false);
-      
+
       // Fallback response
       const errorMessage = {
         id: Date.now() + 1,
@@ -97,7 +97,7 @@ export const useChat = (sessionId) => {
         confidence: 0.5,
         isError: true
       };
-      
+
       setMessages(prev => [...prev, errorMessage]);
       toast.error('Connection issue - using offline mode');
     } finally {

@@ -1,251 +1,134 @@
 import React from 'react';
-import { X, Trash2, Download, Upload, RefreshCw } from 'lucide-react';
+import { X, Trash2, RefreshCw, Monitor, BookOpen, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
 
-export const SettingsPanel = ({ 
-  chatMode, 
-  setChatMode, 
-  context, 
-  updateContext, 
-  onClose, 
-  onClearConversation 
+export const SettingsPanel = ({
+  chatMode,
+  setChatMode,
+  context,
+  updateContext,
+  onClose,
+  onClearConversation
 }) => {
   const chatModes = [
-    {
-      value: 'expert',
-      label: 'Expert Mode',
-      description: 'Detailed explanations with scientific backing',
-      icon: '🔬'
-    },
-    {
-      value: 'quick',
-      label: 'Quick Mode',
-      description: 'Concise answers and fast recommendations',
-      icon: '⚡'
-    },
-    {
-      value: 'detailed',
-      label: 'Comprehensive Mode',
-      description: 'In-depth analysis with multiple options',
-      icon: '📚'
-    }
+    { value: 'expert', label: 'Expert', icon: Monitor, desc: 'Detailed & Scientific' },
+    { value: 'quick', label: 'Quick', icon: Zap, desc: 'Fast & Concise' },
+    { value: 'detailed', label: 'Guide', icon: BookOpen, desc: 'Step-by-step Help' }
   ];
-
-  const experienceLevels = [
-    { value: 'beginner', label: 'Beginner', desc: 'New to skincare' },
-    { value: 'intermediate', label: 'Intermediate', desc: 'Some experience' },
-    { value: 'advanced', label: 'Advanced', desc: 'Skincare enthusiast' }
-  ];
-
-  const budgetRanges = [
-    { value: '', label: 'Any Budget', desc: 'Show all options' },
-    { value: 'budget', label: 'Budget-Friendly', desc: '$15-30 per product' },
-    { value: 'mid', label: 'Mid-Range', desc: '$30-60 per product' },
-    { value: 'premium', label: 'Premium', desc: '$60+ per product' }
-  ];
-
-  const handleContextUpdate = (field, value) => {
-    updateContext({ [field]: value });
-  };
-
-  const exportConversation = () => {
-    // Implementation for exporting conversation
-    console.log('Exporting conversation...');
-  };
-
-  const importConversation = () => {
-    // Implementation for importing conversation
-    console.log('Importing conversation...');
-  };
 
   return (
-    <div className="bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 border-b border-gray-200">
-      <div className="p-6">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-              ⚙️ Chat Preferences
-            </h3>
-            <p className="text-gray-600 text-sm">Customize your AI skincare consultation experience</p>
-          </div>
-          <button 
-            onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 bg-white rounded-full p-2 shadow-sm hover:shadow-md transition-all"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9, y: 10 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.9, y: 10 }}
+      className="w-full md:w-96 bg-white/80 backdrop-blur-xl border border-white/50 rounded-3xl shadow-2xl overflow-hidden"
+    >
+      {/* Header */}
+      <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white/40">
+        <h3 className="font-bold text-gray-800 flex items-center gap-2">
+          <span>Preferences</span>
+        </h3>
+        <button
+          onClick={onClose}
+          className="p-1.5 rounded-full hover:bg-black/5 text-gray-500 transition-colors"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Response Style */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
-            <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-              🎯 Response Style
-            </label>
-            <div className="space-y-3">
-              {chatModes.map((mode) => (
-                <label key={mode.value} className="flex items-center gap-3 cursor-pointer group">
-                  <input
-                    type="radio"
-                    name="chatMode"
-                    value={mode.value}
-                    checked={chatMode === mode.value}
-                    onChange={(e) => setChatMode(e.target.value)}
-                    className="w-4 h-4 text-purple-600 focus:ring-purple-500 border-gray-300"
-                  />
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm">{mode.icon}</span>
-                      <span className="font-medium text-gray-800 group-hover:text-purple-700 transition-colors">
-                        {mode.label}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-500 mt-1">{mode.description}</p>
-                  </div>
-                </label>
-              ))}
-            </div>
-          </div>
+      <div className="p-5 space-y-6 max-h-[60vh] overflow-y-auto custom-scrollbar">
 
-          {/* Personal Profile */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
-            <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-              👤 Personal Profile
-            </label>
-            
-            {/* Experience Level */}
-            <div className="mb-4">
-              <label className="block text-xs font-medium text-gray-600 mb-2">Experience Level</label>
-              <select 
-                value={context.experienceLevel || 'beginner'}
-                onChange={(e) => handleContextUpdate('experienceLevel', e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50"
+        {/* Chat Mode Section */}
+        <section>
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Response Style</h4>
+          <div className="grid gap-2">
+            {chatModes.map((mode) => (
+              <button
+                key={mode.value}
+                onClick={() => setChatMode(mode.value)}
+                className={`flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 text-left ${chatMode === mode.value
+                  ? 'bg-brand-primary/10 border-brand-primary text-brand-primary shadow-sm'
+                  : 'bg-white/50 border-transparent hover:bg-white hover:border-gray-200 text-gray-600'
+                  }`}
               >
-                {experienceLevels.map(level => (
-                  <option key={level.value} value={level.value}>
-                    {level.label} - {level.desc}
-                  </option>
-                ))}
-              </select>
-            </div>
+                <div className={`p-2 rounded-lg ${chatMode === mode.value ? 'bg-white' : 'bg-gray-100'}`}>
+                  <mode.icon className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-semibold text-sm">{mode.label}</div>
+                  <div className="text-xs opacity-70">{mode.desc}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
 
-            {/* Budget Range */}
-            <div className="mb-4">
-              <label className="block text-xs font-medium text-gray-600 mb-2">Preferred Budget</label>
-              <select 
-                value={context.preferredPriceRange || ''}
-                onChange={(e) => handleContextUpdate('preferredPriceRange', e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50"
-              >
-                {budgetRanges.map(range => (
-                  <option key={range.value} value={range.value}>
-                    {range.label} - {range.desc}
-                  </option>
-                ))}
-              </select>
-            </div>
+        {/* Profile Section */}
+        <section>
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">My Profile</h4>
 
-            {/* Skin Type Override */}
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-2">Skin Type (Override)</label>
-              <select 
+          <div className="space-y-3">
+            <div className="bg-white/50 p-3 rounded-xl border border-transparent hover:border-gray-200 transition-colors">
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">Skin Type</label>
+              <select
                 value={context.skinType || ''}
-                onChange={(e) => handleContextUpdate('skinType', e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50"
+                onChange={(e) => updateContext({ skinType: e.target.value })}
+                className="w-full bg-transparent border-b border-gray-200 pb-1 text-sm font-semibold text-gray-800 focus:outline-none focus:border-brand-primary transition-colors"
               >
-                <option value="">Auto-detect from conversation</option>
+                <option value="">Auto-detect</option>
                 <option value="oily">Oily</option>
                 <option value="dry">Dry</option>
                 <option value="combination">Combination</option>
                 <option value="sensitive">Sensitive</option>
                 <option value="normal">Normal</option>
-                <option value="mature">Mature</option>
+              </select>
+            </div>
+
+            <div className="bg-white/50 p-3 rounded-xl border border-transparent hover:border-gray-200 transition-colors">
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">Budget</label>
+              <select
+                value={context.preferredPriceRange || ''}
+                onChange={(e) => updateContext({ preferredPriceRange: e.target.value })}
+                className="w-full bg-transparent border-b border-gray-200 pb-1 text-sm font-semibold text-gray-800 focus:outline-none focus:border-brand-primary transition-colors"
+              >
+                <option value="">Any</option>
+                <option value="budget">$ Low</option>
+                <option value="mid">$$ Mid</option>
+                <option value="premium">$$$ High</option>
               </select>
             </div>
           </div>
+        </section>
 
-          {/* Actions */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
-            <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-              🔧 Actions
-            </label>
-            
-            <div className="space-y-3">
-              {/* Clear Conversation */}
-              <button 
-                onClick={onClearConversation}
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors border border-red-200 hover:border-red-300"
-              >
-                <Trash2 className="h-4 w-4" />
-                Clear Conversation
-              </button>
-
-              {/* Export Conversation */}
-              <button 
-                onClick={exportConversation}
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors border border-blue-200 hover:border-blue-300"
-              >
-                <Download className="h-4 w-4" />
-                Export Chat
-              </button>
-
-              {/* Import Conversation */}
-              <button 
-                onClick={importConversation}
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-green-600 hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors border border-green-200 hover:border-green-300"
-              >
-                <Upload className="h-4 w-4" />
-                Import Chat
-              </button>
-
-              {/* Reset Profile */}
-              <button 
-                onClick={() => updateContext({
-                  skinType: '',
-                  concerns: [],
-                  currentRoutine: [],
-                  sensitivities: [],
-                  experienceLevel: 'beginner',
-                  preferredPriceRange: ''
-                })}
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-600 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition-colors border border-gray-200 hover:border-gray-300"
-              >
-                <RefreshCw className="h-4 w-4" />
-                Reset Profile
-              </button>
-            </div>
+        {/* Actions Section */}
+        <section>
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Actions</h4>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={onClearConversation}
+              className="flex flex-col items-center justify-center p-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 transition-colors gap-1 border border-red-100"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span className="text-xs font-medium">Clear Chat</span>
+            </button>
+            <button
+              onClick={() => updateContext({
+                skinType: '',
+                concerns: [],
+                currentRoutine: [],
+                sensitivities: [],
+                experienceLevel: 'beginner',
+                preferredPriceRange: ''
+              })}
+              className="flex flex-col items-center justify-center p-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-gray-600 transition-colors gap-1 border border-gray-200"
+            >
+              <RefreshCw className="w-4 h-4" />
+              <span className="text-xs font-medium">Reset Profile</span>
+            </button>
           </div>
-        </div>
+        </section>
 
-        {/* Current Context Display */}
-        {(context.skinType || context.concerns?.length > 0) && (
-          <div className="mt-6 bg-white rounded-xl p-4 border border-purple-100">
-            <h4 className="text-sm font-semibold text-gray-700 mb-2">Current Profile Summary:</h4>
-            <div className="flex flex-wrap gap-2">
-              {context.skinType && (
-                <span className="px-3 py-1 bg-purple-100 text-purple-700 text-xs rounded-full font-medium">
-                  {context.skinType} skin
-                </span>
-              )}
-              {context.concerns?.map((concern, idx) => (
-                <span key={idx} className="px-3 py-1 bg-pink-100 text-pink-700 text-xs rounded-full font-medium">
-                  {concern}
-                </span>
-              ))}
-              {context.experienceLevel && (
-                <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">
-                  {context.experienceLevel} level
-                </span>
-              )}
-              {context.preferredPriceRange && (
-                <span className="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium">
-                  {context.preferredPriceRange} budget
-                </span>
-              )}
-            </div>
-          </div>
-        )}
       </div>
-    </div>
+    </motion.div>
   );
 };

@@ -1,125 +1,77 @@
 import React from 'react';
-import { Target, User, Heart, DollarSign, Award } from 'lucide-react';
+import { Target, Heart, Sparkles, TrendingUp } from 'lucide-react';
 
 export const ContextDisplay = ({ context }) => {
-  // Don't render if no context available
+  // Don't render if no context available at all
   if (!context.skinType && (!context.concerns || context.concerns.length === 0)) {
     return null;
   }
 
-  const getExperienceIcon = (level) => {
-    switch (level) {
-      case 'beginner': return '🌱';
-      case 'intermediate': return '🌿';
-      case 'advanced': return '🌳';
-      default: return '👤';
-    }
-  };
-
-  const getBudgetIcon = (range) => {
-    switch (range) {
-      case 'budget': return '💰';
-      case 'mid': return '💎';
-      case 'premium': return '👑';
-      default: return '💳';
-    }
-  };
-
-  const getSkinTypeColor = (skinType) => {
-    switch (skinType) {
-      case 'oily': return 'bg-blue-100 text-blue-700';
-      case 'dry': return 'bg-orange-100 text-orange-700';
-      case 'sensitive': return 'bg-pink-100 text-pink-700';
-      case 'combination': return 'bg-purple-100 text-purple-700';
-      case 'normal': return 'bg-green-100 text-green-700';
-      case 'mature': return 'bg-amber-100 text-amber-700';
-      default: return 'bg-gray-100 text-gray-700';
-    }
-  };
-
-  const getConcernColor = (index) => {
-    const colors = [
-      'bg-red-100 text-red-700',
-      'bg-yellow-100 text-yellow-700',
-      'bg-indigo-100 text-indigo-700',
-      'bg-teal-100 text-teal-700',
-      'bg-rose-100 text-rose-700'
-    ];
-    return colors[index % colors.length];
-  };
+  const Pill = ({ icon: Icon, label, colorClass = "bg-white/20 text-white" }) => (
+    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105 border border-white/10 ${colorClass}`}>
+      {Icon && <Icon className="w-3 h-3" />}
+      <span>{label}</span>
+    </div>
+  );
 
   return (
-    <div className="mt-4 bg-white/10 backdrop-blur rounded-xl p-4 border border-white/20">
-      <div className="flex items-center gap-2 text-white text-sm mb-3">
-        <Target className="h-4 w-4" />
-        <strong>Your Skincare Profile:</strong>
-      </div>
-      
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="w-full">
+      <div className="flex flex-wrap items-center gap-2 animate-in fade-in slide-in-from-top-4 duration-700">
+
+        {/* Label */}
+        <div className="mr-2 flex items-center gap-1.5 text-white/80 text-xs font-semibold uppercase tracking-wider">
+          <Target className="w-3 h-3" />
+          <span>Profile</span>
+        </div>
+
         {/* Skin Type */}
         {context.skinType && (
-          <div className={`flex items-center gap-2 ${getSkinTypeColor(context.skinType)} rounded-full px-3 py-1 text-sm font-medium`}>
-            <span>🧴</span>
-            <span>{context.skinType} skin</span>
-          </div>
+          <Pill
+            icon={Sparkles}
+            label={`${context.skinType} skin`}
+            colorClass="bg-brand-primary/20 text-indigo-100 border-indigo-500/30"
+          />
         )}
 
         {/* Concerns */}
-        {context.concerns && context.concerns.map((concern, idx) => (
-          <div key={idx} className={`flex items-center gap-2 ${getConcernColor(idx)} rounded-full px-3 py-1 text-sm font-medium`}>
-            <Heart className="h-3 w-3" />
-            <span>{concern}</span>
-          </div>
+        {context.concerns && context.concerns.slice(0, 3).map((concern, idx) => (
+          <Pill
+            key={idx}
+            icon={Heart}
+            label={concern}
+            colorClass="bg-brand-secondary/20 text-pink-100 border-pink-500/30"
+          />
         ))}
 
-        {/* Experience Level */}
-        {context.experienceLevel && context.experienceLevel !== 'beginner' && (
-          <div className="flex items-center gap-2 bg-white/20 text-white rounded-full px-3 py-1 text-sm font-medium">
-            <span>{getExperienceIcon(context.experienceLevel)}</span>
-            <span>{context.experienceLevel}</span>
-          </div>
+        {/* Dynamic Counter if more concerns */}
+        {context.concerns && context.concerns.length > 3 && (
+          <Pill label={`+${context.concerns.length - 3} more`} />
         )}
 
-        {/* Budget Range */}
+        {/* Budget */}
         {context.preferredPriceRange && (
-          <div className="flex items-center gap-2 bg-white/20 text-white rounded-full px-3 py-1 text-sm font-medium">
-            <span>{getBudgetIcon(context.preferredPriceRange)}</span>
-            <span>{context.preferredPriceRange} budget</span>
-          </div>
+          <Pill
+            icon={TrendingUp} // Abstract icon for budget/level
+            label={`${context.preferredPriceRange}`}
+            colorClass="bg-emerald-500/20 text-emerald-100 border-emerald-500/30"
+          />
         )}
 
-        {/* Current Routine Count */}
-        {context.currentRoutine && context.currentRoutine.length > 0 && (
-          <div className="flex items-center gap-2 bg-white/20 text-white rounded-full px-3 py-1 text-sm font-medium">
-            <Award className="h-3 w-3" />
-            <span>{context.currentRoutine.length} products tracked</span>
-          </div>
-        )}
       </div>
 
-      {/* Progress Indicator */}
-      <div className="mt-3 flex items-center gap-2">
-        <div className="flex-1 bg-white/20 rounded-full h-2">
-          <div 
-            className="bg-gradient-to-r from-yellow-400 to-green-400 h-2 rounded-full transition-all duration-500"
-            style={{
-              width: `${Math.min(100, (
-                (context.skinType ? 25 : 0) +
-                (context.concerns?.length > 0 ? 25 : 0) +
-                (context.experienceLevel ? 25 : 0) +
-                (context.preferredPriceRange ? 25 : 0)
-              ))}%`
-            }}
-          ></div>
-        </div>
-        <span className="text-white/80 text-xs">
-          Profile: {Math.round((
-            (context.skinType ? 25 : 0) +
-            (context.concerns?.length > 0 ? 25 : 0) +
-            (context.experienceLevel ? 25 : 0) +
-            (context.preferredPriceRange ? 25 : 0)
-          ))}% complete
-        </span>
+      {/* Slim Progress Bar */}
+      <div className="mt-2 h-0.5 w-full bg-white/10 rounded-full overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent transition-all duration-1000 ease-out"
+          style={{
+            width: `${Math.min(100, (
+              (context.skinType ? 25 : 0) +
+              (context.concerns?.length > 0 ? 25 : 0) +
+              (context.experienceLevel ? 25 : 0) +
+              (context.preferredPriceRange ? 25 : 0)
+            ))}%`
+          }}
+        />
       </div>
     </div>
   );

@@ -109,7 +109,7 @@ BRAND VOICE: Professional yet warm, educational but not overwhelming, confident 
 const PRODUCT_DATABASE = {
   oily: {
     cleanser: {
-      name: "Clarifying Gel Cleanser",
+      name: "Gloski Clarifying Gel Cleanser",
       price: "$28",
       ingredients: "2% Salicylic Acid, Niacinamide",
       description: "Deep-cleansing gel that removes excess oil and unclogs pores",
@@ -119,7 +119,7 @@ const PRODUCT_DATABASE = {
       inStock: true
     },
     serum: {
-      name: "Niacinamide 10% Control Serum",
+      name: "Gloski Niacinamide 10% Control Serum",
       price: "$24",
       ingredients: "10% Niacinamide, Zinc PCA",
       description: "Oil-controlling serum that minimizes pores and reduces shine",
@@ -129,7 +129,7 @@ const PRODUCT_DATABASE = {
       inStock: true
     },
     moisturizer: {
-      name: "Oil-Free Hydrating Moisturizer",
+      name: "Gloski Oil-Free Hydrating Moisturizer",
       price: "$32",
       ingredients: "Hyaluronic Acid, Zinc Oxide",
       description: "Lightweight moisturizer that hydrates without clogging pores",
@@ -141,7 +141,7 @@ const PRODUCT_DATABASE = {
   },
   dry: {
     cleanser: {
-      name: "Gentle Cream Cleanser",
+      name: "Gloski Gentle Cream Cleanser",
       price: "$26",
       ingredients: "Ceramides, Glycerin",
       description: "Nourishing cream cleanser that maintains skin barrier",
@@ -151,7 +151,7 @@ const PRODUCT_DATABASE = {
       inStock: true
     },
     serum: {
-      name: "Hyaluronic Acid Intensive Serum",
+      name: "Gloski Hyaluronic Acid Intensive Serum",
       price: "$29",
       ingredients: "Multi-weight Hyaluronic Acid",
       description: "Multi-molecular HA serum for deep hydration",
@@ -161,7 +161,7 @@ const PRODUCT_DATABASE = {
       inStock: true
     },
     moisturizer: {
-      name: "Rich Barrier Recovery Cream",
+      name: "Gloski Rich Barrier Recovery Cream",
       price: "$42",
       ingredients: "Peptides, Ceramides, Squalane",
       description: "Rich cream that repairs and strengthens skin barrier",
@@ -173,7 +173,7 @@ const PRODUCT_DATABASE = {
   },
   sensitive: {
     cleanser: {
-      name: "Soothing Milk Cleanser",
+      name: "Gloski Soothing Milk Cleanser",
       price: "$24",
       ingredients: "Chamomile, Oat Extract",
       description: "Ultra-gentle milk cleanser for reactive skin",
@@ -183,7 +183,7 @@ const PRODUCT_DATABASE = {
       inStock: true
     },
     serum: {
-      name: "Calming Centella Serum",
+      name: "Gloski Calming Centella Serum",
       price: "$27",
       ingredients: "Centella Asiatica, Panthenol",
       description: "Anti-inflammatory serum that soothes sensitive skin",
@@ -193,7 +193,7 @@ const PRODUCT_DATABASE = {
       inStock: true
     },
     moisturizer: {
-      name: "Gentle Recovery Moisturizer",
+      name: "Gloski Gentle Recovery Moisturizer",
       price: "$34",
       ingredients: "Allantoin, Ceramides",
       description: "Fragrance-free moisturizer for sensitive skin types",
